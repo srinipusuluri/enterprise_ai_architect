@@ -1,0 +1,690 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise AI Architect — 12 Week Master Plan</title>
+<meta name="description" content="12-week execution plan to become an Enterprise AI & Agentic Systems Architect: Claude, MCP, multi-agent orchestration, RAG/GraphRAG, cloud, security and evals.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230d1b2f'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='%2335d6ff' font-family='sans-serif' font-weight='bold'>AI</text></svg>">
+<style>
+:root{
+  --bg:#07111f; --panel:#0d1b2f; --panel2:#10243d; --text:#eef6ff; --muted:#a9bdd4;
+  --cyan:#35d6ff; --purple:#9b7cff; --pink:#ff5fa2; --green:#48e0a4; --yellow:#ffd166; --orange:#ff9f43;
+  --line:rgba(255,255,255,.10); --shadow:0 25px 80px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:
+radial-gradient(circle at 10% 0%,rgba(53,214,255,.16),transparent 30%),
+radial-gradient(circle at 90% 10%,rgba(155,124,255,.18),transparent 32%),var(--bg);
+color:var(--text);line-height:1.55}
+::selection{background:rgba(53,214,255,.35)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:#1c3554;border-radius:8px}::-webkit-scrollbar-track{background:#0a1626}
+.wrap{max-width:1250px;margin:auto;padding:34px 22px 70px}
+/* ---------- NAV ---------- */
+nav{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+background:rgba(7,17,31,.82);border-bottom:1px solid var(--line);margin:-34px -22px 0;padding:0 22px}
+.navin{max-width:1250px;margin:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:10px 0}
+.navlogo{font-weight:900;color:var(--cyan);margin-right:14px;letter-spacing:.02em;white-space:nowrap}
+.navin a{color:var(--muted);text-decoration:none;font-weight:700;font-size:.86rem;padding:7px 11px;border-radius:10px}
+.navin a:hover{color:var(--text);background:rgba(255,255,255,.07)}
+/* ---------- HERO ---------- */
+.hero{padding:42px;border:1px solid var(--line);border-radius:30px;margin-top:26px;
+background:linear-gradient(135deg,rgba(16,36,61,.94),rgba(10,20,36,.92));box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;top:-120px;right:-120px;width:340px;height:340px;border-radius:50%;
+background:radial-gradient(circle,rgba(155,124,255,.25),transparent 70%);pointer-events:none}
+.kicker{color:var(--cyan);font-weight:800;letter-spacing:.14em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2.5rem,6vw,5rem);line-height:.98;margin:12px 0 18px;max-width:950px}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p.lead{font-size:1.15rem;color:var(--muted);max-width:900px}
+.badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.badge{padding:8px 13px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid var(--line);font-size:.88rem}
+.stats{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.stat{flex:1 1 140px;background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:16px;padding:14px 16px;text-align:center}
+.stat b{display:block;font-size:1.6rem;font-weight:900}.stat span{color:var(--muted);font-size:.85rem}
+/* ---------- PROGRESS ---------- */
+.progressbox{margin-top:26px;border:1px solid var(--line);border-radius:18px;padding:18px 20px;background:rgba(16,36,61,.7)}
+.progresshead{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.progresshead b{font-size:1.05rem}
+#progressPct{font-weight:900;color:var(--cyan);font-size:1.15rem}
+.pbar{height:12px;border-radius:999px;background:rgba(255,255,255,.08);margin-top:12px;overflow:hidden}
+.pfill{height:100%;width:0;border-radius:999px;transition:width .5s ease;
+background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
+.psub{color:var(--muted);font-size:.85rem;margin-top:8px}
+.reset{background:none;border:1px solid var(--line);color:var(--muted);border-radius:10px;padding:6px 12px;cursor:pointer;font-weight:700;font-size:.8rem}
+.reset:hover{color:var(--pink);border-color:var(--pink)}
+/* ---------- SECTIONS ---------- */
+section{margin-top:46px} h2{font-size:2rem;margin-bottom:8px} .sub{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:linear-gradient(180deg,rgba(16,36,61,.9),rgba(11,25,43,.92));border:1px solid var(--line);border-radius:20px;padding:22px;position:relative;overflow:hidden;transition:transform .2s ease,border-color .2s ease}
+.card:hover{transform:translateY(-3px);border-color:rgba(53,214,255,.4)}
+.card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:3px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink))}
+.card h3{margin:4px 0 8px}.card p,.card li{color:var(--muted)}
+.score{font-size:2rem;font-weight:900;margin:8px 0}
+.cyan{color:var(--cyan)}.purple{color:var(--purple)}.green{color:var(--green)}.yellow{color:var(--yellow)}.pink{color:var(--pink)}.orange{color:var(--orange)}
+/* ---------- WEEK TIMELINE ---------- */
+.timeline{display:grid;gap:18px}
+.week{display:grid;grid-template-columns:95px 1fr;gap:18px;align-items:stretch}
+.num{border-radius:18px;background:linear-gradient(145deg,#14314e,#111d35);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.2rem;color:var(--cyan)}
+.whead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.whead h3{margin:4px 0 4px}
+.done{display:inline-flex;align-items:center;gap:8px;color:var(--muted);font-size:.85rem;font-weight:700;cursor:pointer;white-space:nowrap;user-select:none}
+.done input{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+.week.isdone .num{color:var(--green);border-color:rgba(72,224,164,.5)}
+.week.isdone h3:after{content:" ✓";color:var(--green)}
+.goal{margin:6px 0 2px;font-style:italic}
+details.deep{border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.035);margin:10px 0}
+details.deep summary{cursor:pointer;padding:10px 14px;font-weight:800;font-size:.9rem;color:var(--cyan);list-style:none}
+details.deep summary::-webkit-details-marker{display:none}
+details.deep summary:before{content:"▸ ";color:var(--purple)}
+details.deep[open] summary:before{content:"▾ "}
+details.deep ul{margin:0;padding:4px 18px 14px}
+.deliv{margin-top:10px;font-size:.95rem}
+.cadence{margin-top:18px}
+/* ---------- PROJECTS / ARCH ---------- */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.cols3{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+ul{padding-left:20px} li{margin:7px 0}
+.resource{display:flex;justify-content:space-between;gap:15px;align-items:center;padding:15px 17px;border:1px solid var(--line);border-radius:15px;background:rgba(255,255,255,.035);margin:9px 0;transition:border-color .2s}
+.resource:hover{border-color:rgba(53,214,255,.45)}
+.resource span{color:var(--muted)}
+.resource .rtag{font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--purple);background:rgba(155,124,255,.12);border:1px solid rgba(155,124,255,.35);border-radius:999px;padding:3px 10px;margin-left:10px;white-space:nowrap}
+a{color:var(--cyan);text-decoration:none;font-weight:750}a:hover{text-decoration:underline}
+.project{border:1px solid var(--line);border-radius:22px;padding:25px;background:linear-gradient(135deg,rgba(53,214,255,.07),rgba(155,124,255,.08))}
+.project h3{margin-top:0}
+.arch{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;background:#06101d;border:1px solid var(--line);padding:20px;border-radius:16px;white-space:pre-wrap;color:#cce8ff;overflow-x:auto;font-size:.85rem}
+.stack{display:flex;flex-wrap:wrap;gap:7px;margin:12px 0}
+.stack i{font-style:normal;font-size:.78rem;font-weight:700;color:var(--cyan);border:1px solid rgba(53,214,255,.35);background:rgba(53,214,255,.08);border-radius:999px;padding:4px 10px}
+/* ---------- CHECKLIST ---------- */
+.check{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.check label{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid var(--line);cursor:pointer;user-select:none;transition:border-color .2s,background .2s}
+.check label:hover{border-color:rgba(72,224,164,.45)}
+.check input{width:17px;height:17px;accent-color:var(--green);margin-top:3px;cursor:pointer;flex-shrink:0}
+.check label.cked{background:rgba(72,224,164,.09);border-color:rgba(72,224,164,.5)}
+.check label.cked span{text-decoration:line-through;color:var(--muted)}
+#ckScore{font-weight:900;color:var(--green)}
+/* ---------- TABS ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:9px;margin:20px 0 16px}
+.tab{cursor:pointer;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--muted);padding:11px 15px;border-radius:12px;font-weight:800}
+.tab:hover{border-color:rgba(53,214,255,.55);color:var(--text)}
+.tab.active{background:linear-gradient(90deg,rgba(53,214,255,.18),rgba(155,124,255,.18));color:var(--text);border-color:rgba(53,214,255,.55)}
+.tabcontent{display:none}.tabcontent.active{display:block}
+.tabdesc{color:var(--muted);margin:4px 0 14px;font-size:.95rem}
+.rtag{display:inline-block;padding:2px 9px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-right:6px;vertical-align:middle}
+.rtag.official{background:rgba(53,214,255,.14);color:var(--cyan);border:1px solid rgba(53,214,255,.35)}
+.rtag.free{background:rgba(72,224,164,.14);color:var(--green);border:1px solid rgba(72,224,164,.35)}
+.rtag.paper{background:rgba(155,124,255,.14);color:var(--purple);border:1px solid rgba(155,124,255,.35)}
+.rtag.book{background:rgba(255,209,102,.14);color:var(--yellow);border:1px solid rgba(255,209,102,.35)}
+.rtag.course{background:rgba(255,159,67,.14);color:var(--orange);border:1px solid rgba(255,159,67,.35)}
+.rtag.sec{background:rgba(255,95,162,.14);color:var(--pink);border:1px solid rgba(255,95,162,.35)}
+.rweek{display:block;margin-top:6px;font-size:.78rem;color:var(--cyan);opacity:.85}
+/* ---------- MISC ---------- */
+.pitch{border-left:4px solid var(--purple);font-style:italic;color:var(--text)!important;font-size:1.02rem}
+footer{margin-top:55px;padding:25px;border-top:1px solid var(--line);color:var(--muted);text-align:center}
+#totop{position:fixed;bottom:22px;right:22px;z-index:60;border:1px solid var(--line);background:rgba(16,36,61,.92);color:var(--cyan);
+width:44px;height:44px;border-radius:14px;font-size:1.1rem;cursor:pointer;display:none;align-items:center;justify-content:center}
+#totop.show{display:flex}
+@media(max-width:760px){.cols{grid-template-columns:1fr}.week{grid-template-columns:1fr}.num{height:52px}.hero{padding:26px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+@media print{nav,#totop,.progressbox,.reset,.done{display:none}body{background:#fff;color:#111}.card,.hero,.project{background:#fff;color:#111;border-color:#ddd;box-shadow:none}.card p,.card li,.sub,.stat span,.resource span{color:#333}.grad{-webkit-text-fill-color:initial;color:#111}a{color:#06c}details{display:block}details:not([open])>*:not(summary){display:block}}
+</style>
+</head>
+<body>
+<nav>
+  <div class="navin">
+    <span class="navlogo">⌘ AI Architect</span>
+    <a href="#role">Role</a><a href="#skills">Skills</a><a href="#roadmap">Roadmap</a>
+    <a href="#projects">Projects</a><a href="#metrics">Metrics</a><a href="#resources">Resources</a>
+    <a href="#library">Library</a><a href="#interview">Interview</a><a href="#pitch">Pitch</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero" id="top">
+  <div class="kicker">12-Week Career Acceleration Plan • 2026</div>
+  <h1>Become an <span class="grad">Enterprise AI &amp; Agentic Systems Architect</span></h1>
+  <p class="lead">Position yourself beyond “Claude specialist” or “GenAI engineer”: architect production-grade AI systems across Claude, MCP, multi-agent orchestration, RAG/GraphRAG, cloud, security, evaluation and enterprise integration. Every week ships a <b>reviewable artifact</b> — this plan is measured in deliverables, not tutorials watched.</p>
+  <div class="badges">
+    <span class="badge">Claude + Claude Code</span><span class="badge">MCP + A2A</span>
+    <span class="badge">Agentic Architecture</span><span class="badge">RAG + GraphRAG</span>
+    <span class="badge">AWS Bedrock</span><span class="badge">Azure AI Foundry</span>
+    <span class="badge">AI Security</span><span class="badge">Evals + Observability</span>
+  </div>
+  <div class="stats">
+    <div class="stat"><b class="cyan">12</b><span>Weeks · 120–144 hrs</span></div>
+    <div class="stat"><b class="purple">3</b><span>Flagship projects</span></div>
+    <div class="stat"><b class="pink">12</b><span>Weekly deliverables</span></div>
+    <div class="stat"><b class="green">15</b><span>Interview competencies</span></div>
+  </div>
+  <div class="progressbox">
+    <div class="progresshead">
+      <b>📈 Plan progress</b>
+      <span><span id="progressPct">0%</span> · <span id="progressCount">0/12 weeks</span></span>
+      <button class="reset" onclick="resetProgress()">Reset</button>
+    </div>
+    <div class="pbar"><div class="pfill" id="pfill"></div></div>
+    <p class="psub">Check “Done” on each week below — progress is saved in your browser (localStorage).</p>
+  </div>
+</header>
+
+<section id="role">
+<h2>🎯 Target Role</h2>
+<p class="sub">Use this positioning across LinkedIn, resume, interviews and portfolio. One sentence, repeated everywhere, beats five variations.</p>
+<div class="card">
+<h3 class="grad">Enterprise AI &amp; Agentic Systems Architect</h3>
+<p>Claude • MCP • RAG • Multi-Agent Systems • AI Governance • Cloud • Enterprise Integration</p>
+<div class="arch">Enterprise User
+      ↓
+AI Application → Agent Router → Planner / Specialist Agents
+      ↓
+MCP / APIs / Functions          ← capability layer (governed)
+      ↓
+Salesforce • ERP • Databases • SaaS
+      ↓
+Hybrid Retrieval → Reranking → Knowledge Graph / GraphRAG
+      ↓
+Claude / GPT / Gemini / Llama   ← model layer (routed, swappable)
+      ↓
+Guardrails → Evaluation → Observability → Human Approval</div>
+<p class="sub" style="margin-top:12px">Interview frame: “I design the capability layer (MCP/tools) and knowledge layer (RAG) independently of the model layer, so models can be routed or swapped without re-architecting the platform — and everything is evaluated, governed and observable.”</p>
+</div>
+</section>
+
+<section id="skills">
+<h2>🔥 Market Skill Priorities</h2>
+<p class="sub">Weight your study time accordingly: tier-1 skills are differentiators, tier-2 are table stakes for senior roles.</p>
+<div class="grid">
+<div class="card"><h3>Agentic AI</h3><div class="score cyan">#1</div><p>Agent loops, planning, orchestration, memory, state, handoffs, multi-agent systems.</p></div>
+<div class="card"><h3>Claude + MCP</h3><div class="score purple">#1</div><p>Claude Code, Agent SDK concepts, tool design, MCP servers/clients, permissions.</p></div>
+<div class="card"><h3>RAG / Knowledge</h3><div class="score pink">#1</div><p>Hybrid retrieval, reranking, query rewriting, GraphRAG, ontology and access control.</p></div>
+<div class="card"><h3>Evals / Observability</h3><div class="score green">#2</div><p>Quality, faithfulness, tool selection, trajectories, tracing, latency and cost.</p></div>
+<div class="card"><h3>AI Security</h3><div class="score yellow">#2</div><p>Prompt injection, tool abuse, agent identity, RAG ACLs, sandboxing and governance.</p></div>
+<div class="card"><h3>Cloud AI</h3><div class="score orange">#2</div><p>AWS Bedrock/AgentCore and Azure AI Foundry without becoming cloud-siloed.</p></div>
+</div>
+</section>
+
+<section id="roadmap">
+<h2>🗓️ 12-Week Learning Roadmap</h2>
+<p class="sub">Assume 10–12 hours/week. Each week: ~4h building, ~3h reading/docs, ~2h evaluating or hardening, ~1h writing up the deliverable. Ship the artifact before checking “Done”.</p>
+<div class="timeline">
+
+<div class="week" id="wk1"><div class="num">01</div><div class="card">
+  <div class="whead"><h3>Agentic Foundations</h3><label class="done"><input type="checkbox" data-week="wk1"> Done</label></div>
+  <p class="goal">Goal: internalize the agent loop anatomy well enough to design — not just build — agent systems.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Agent loop anatomy: perceive → plan → act → observe → reflect → terminate</li>
+    <li>Termination design: step budgets, confidence thresholds, escalation-to-human criteria</li>
+    <li>Memory tiers: scratchpad (per-run), episodic (session), semantic (long-term store)</li>
+    <li>Patterns: ReAct, plan-and-execute, router, supervisor, handoff, sequential vs parallel fan-out</li>
+    <li>Failure strategy: retries with idempotency, fallback tools, graceful degradation</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Build a minimal agent loop with Claude API tool use from scratch (no framework)</li>
+    <li>Implement a supervisor routing between 2 specialist agents with shared state</li>
+    <li>Deliberately break the loop: timeout, tool failure, infinite loop — fix each</li>
+  </ul></details>
+  <b class="cyan deliv">Deliverable:</b> Agent architecture decision guide — 5 enterprise archetypes (support triage, document processing, sales ops, code review, data analysis) with pattern + termination + failure strategy for each.
+</div></div>
+
+<div class="week" id="wk2"><div class="num">02</div><div class="card">
+  <div class="whead"><h3>Claude Architecture</h3><label class="done"><input type="checkbox" data-week="wk2"> Done</label></div>
+  <p class="goal">Goal: treat Claude as a platform component — understand context, cost, latency and structured behavior.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Model tiers (Haiku/Sonnet/Opus): capability vs latency vs cost per task type</li>
+    <li>Tool use API: tool_choice, parallel tool calls, streaming tool inputs</li>
+    <li>Structured outputs &amp; JSON reliability; prompt caching (cache_control, 5-min TTL economics)</li>
+    <li>Long-context patterns: prompt stuffing vs retrieval; context window budgeting</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Build a production-style Claude agent: tools + streaming + retries + cost logging</li>
+    <li>Benchmark same task across model tiers: measure latency, tokens, $ per 1k tasks</li>
+    <li>Add prompt caching and measure the savings on a large static prompt</li>
+  </ul></details>
+  <b class="cyan deliv">Deliverable:</b> Claude enterprise agent repo with cost/latency benchmark writeup.
+</div></div>
+
+<div class="week" id="wk3"><div class="num">03</div><div class="card">
+  <div class="whead"><h3>Claude Code &amp; Agentic SDLC</h3><label class="done"><input type="checkbox" data-week="wk3"> Done</label></div>
+  <p class="goal">Goal: use Claude Code itself as a case study in production agentic design — then formalize an AI-native SDLC.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>CLAUDE.md hierarchy: enterprise → repo → folder; what belongs at each level</li>
+    <li>Skills, slash commands, subagents, hooks, headless mode (CI usage)</li>
+    <li>Context discipline: file brevity, structured outputs, avoiding context rot</li>
+    <li>Permission models and safe autonomy levels for coding agents</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Build Architect → Developer → Tester pipeline via subagents with review gates</li>
+    <li>Run Claude Code headless on a real PR-fix task; gate on tests passing</li>
+    <li>Write CLAUDE.md for one of your own repos and measure improvement</li>
+  </ul></details>
+  <b class="purple deliv">Deliverable:</b> AI-native SDLC demo (architect/developer/test/security/reviewer pipeline).
+</div></div>
+
+<div class="week" id="wk4"><div class="num">04</div><div class="card">
+  <div class="whead"><h3>MCP Deep Dive</h3><label class="done"><input type="checkbox" data-week="wk4"> Done</label></div>
+  <p class="goal">Goal: build and secure enterprise MCP servers — the capability layer that makes agents operationally real.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>MCP architecture: hosts, clients, servers; tools vs resources vs prompts vs sampling</li>
+    <li>Transports: stdio (local) vs Streamable HTTP (remote); when each fits</li>
+    <li>Auth: OAuth 2.1 for remote servers; secrets handling; per-user vs service identity</li>
+    <li>Tool security: poisoning, confused deputy, least-privilege scopes, human confirmation</li>
+    <li>Idempotency, error-as-result design, and tool descriptions as prompt engineering</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Create a Salesforce MCP server: search/get/update tools with scoped auth</li>
+    <li>Create a PostgreSQL MCP server: read-only default, parameterized queries, row caps</li>
+    <li>Test both with MCP Inspector; add audit logging per tool call</li>
+  </ul></details>
+  <b class="purple deliv">Deliverable:</b> Custom enterprise MCP server (Salesforce + DB) with security writeup.
+</div></div>
+
+<div class="week" id="wk5"><div class="num">05</div><div class="card">
+  <div class="whead"><h3>Advanced RAG</h3><label class="done"><input type="checkbox" data-week="wk5"> Done</label></div>
+  <p class="goal">Goal: build retrieval that survives production — measurable quality, not demo quality.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Chunking by document structure (not fixed size); metadata design for filtering</li>
+    <li>Hybrid search: BM25 + dense vectors + Reciprocal Rank Fusion</li>
+    <li>Reranking (cross-encoders), query rewriting, HyDE, multi-query expansion</li>
+    <li>Contextual retrieval (Anthropic): chunk-level context prepended at index time</li>
+    <li>Evals: recall@k, MRR, NDCG; faithfulness/relevance/context-relevance triad</li>
+    <li>Citations: Claude Citations API for grounded answers</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Build the same corpus 3 ways (naive / hybrid / hybrid+rerank); compare eval scores</li>
+    <li>Build a golden-QA set (50 questions) and wire it into CI</li>
+    <li>Deliberately degrade retrieval and practice diagnosis (see interview checklist)</li>
+  </ul></details>
+  <b class="pink deliv">Deliverable:</b> Production RAG reference architecture with eval dashboard numbers.
+</div></div>
+
+<div class="week" id="wk6"><div class="num">06</div><div class="card">
+  <div class="whead"><h3>Knowledge Graph + GraphRAG</h3><label class="done"><input type="checkbox" data-week="wk6"> Done</label></div>
+  <p class="goal">Goal: know precisely when graphs beat vectors — and how to combine both without doubling cost.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Entities, relationships, ontology design; semantic layer over enterprise data</li>
+    <li>GraphRAG vs vector RAG: multi-hop questions, summarization, global vs local queries</li>
+    <li>Entity extraction with LLMs; deduplication and drift; graph refresh strategy</li>
+    <li>Access control on graphs: path-level and node-level ACLs</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Build a CRM knowledge graph (accounts, contacts, opportunities, escalations)</li>
+    <li>Answer 10 multi-hop questions that vector-only RAG gets wrong</li>
+    <li>Design the hybrid: vector first-hop → graph expansion → rerank</li>
+  </ul></details>
+  <b class="pink deliv">Deliverable:</b> GraphRAG prototype + decision framework (when to pay for a graph).
+</div></div>
+
+<div class="week" id="wk7"><div class="num">07</div><div class="card">
+  <div class="whead"><h3>Multi-Agent Systems</h3><label class="done"><input type="checkbox" data-week="wk7"> Done</label></div>
+  <p class="goal">Goal: move from one agent with tools to governed teams of agents with clear contracts.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Supervisor/subagent patterns; specialist handoff contracts (inputs, outputs, escalation)</li>
+    <li>Shared state vs message-passing; context isolation between agents</li>
+    <li>Failure recovery: retries, compensation, checkpointing, partial-completion handling</li>
+    <li>Human-in-the-loop: approval gates, sensitive-action interception, audit trails</li>
+    <li>Agent-to-agent interoperability (A2A) and when multi-agent is actually wrong</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Extend the wk1 supervisor into a 4-agent platform with your MCP servers</li>
+    <li>Inject failures (tool down, bad output) and verify recovery paths</li>
+    <li>Add a human-approval gate for one write action; log the decision</li>
+  </ul></details>
+  <b class="green deliv">Deliverable:</b> Multi-agent enterprise platform with recovery + approval flows.
+</div></div>
+
+<div class="week" id="wk8"><div class="num">08</div><div class="card">
+  <div class="whead"><h3>Evaluation + Observability</h3><label class="done"><input type="checkbox" data-week="wk8"> Done</label></div>
+  <p class="goal">Goal: make quality a number you can defend in a steering committee.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Eval taxonomy: task success, faithfulness, retrieval quality, tool-selection accuracy, trajectory quality</li>
+    <li>RAGAS metrics; LLM-as-judge patterns and their biases; human calibration sets</li>
+    <li>Tracing: spans for model calls, tool calls, retrieval; correlating cost/latency per span</li>
+    <li>Tooling concepts: LangSmith / Langfuse / Phoenix; what to build vs buy</li>
+    <li>Regression gates in CI: golden tasks must pass before deploy</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Instrument your platform end-to-end; trace one request across 3 agents + 2 tools</li>
+    <li>Build an eval dashboard: success rate, p95 latency, $/task, faithfulness</li>
+    <li>Add a CI gate that fails the build when eval scores regress &gt; 5%</li>
+  </ul></details>
+  <b class="green deliv">Deliverable:</b> AI evaluation dashboard + CI regression gate.
+</div></div>
+
+<div class="week" id="wk9"><div class="num">09</div><div class="card">
+  <div class="whead"><h3>AI Security &amp; Governance</h3><label class="done"><input type="checkbox" data-week="wk9"> Done</label></div>
+  <p class="goal">Goal: threat-model AI systems like a security engineer, not bolt on disclaimers.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Prompt injection: direct vs indirect (via retrieved docs/tool outputs); exfiltration chains</li>
+    <li>OWASP LLM Top 10 mapped to agent architectures; MCP tool poisoning &amp; rug pulls</li>
+    <li>Agent identity: per-user delegation vs service accounts; scoped credentials per tool</li>
+    <li>RAG authorization: ACL filtering at query time, row-level security, audit of who-read-what</li>
+    <li>Sandboxing tool execution; egress filtering; DLP on outputs</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Red-team your own platform: indirect injection via a poisoned document</li>
+    <li>Fix it with 3 layers: input validation, output filtering, least-privilege scopes</li>
+    <li>Write the threat model: assets, actors, attacks, controls, residuals</li>
+  </ul></details>
+  <b class="yellow deliv">Deliverable:</b> AI threat model + implemented controls for your platform.
+</div></div>
+
+<div class="week" id="wk10"><div class="num">10</div><div class="card">
+  <div class="whead"><h3>Cloud AI Platforms: AWS + Azure</h3><label class="done"><input type="checkbox" data-week="wk10"> Done</label></div>
+  <p class="goal">Goal: be fluent in both hyperscalers' AI stacks — and articulate trade-offs without vendor bias.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>AWS: Bedrock models &amp; provisioning, AgentCore, Knowledge Bases, OpenSearch, IAM</li>
+    <li>Azure: AI Foundry, Agent Service, AI Search, Entra ID auth, content safety</li>
+    <li>Model access patterns: managed endpoints vs serverless inference vs provisioned throughput</li>
+    <li>Networking: private endpoints, VPC/VNet isolation, data residency, keys vs RBAC</li>
+    <li>Reference architectures: same agent platform on both clouds — what changes, what doesn't</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Deploy one of your agents on Bedrock and on Azure Foundry</li>
+    <li>Write the comparison: capabilities, lock-in, cost at 1M calls/month, ops burden</li>
+  </ul></details>
+  <b class="orange deliv">Deliverable:</b> AWS vs Azure AI architecture comparison deck (exec-readable).
+</div></div>
+
+<div class="week" id="wk11"><div class="num">11</div><div class="card">
+  <div class="whead"><h3>Enterprise Architecture &amp; Governance</h3><label class="done"><input type="checkbox" data-week="wk11"> Done</label></div>
+  <p class="goal">Goal: zoom out — routing, cost discipline, and the operating model that makes AI production-grade.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Multi-model routing: task-based routing, fallbacks, A/B, abstraction layers (LiteLLM-style)</li>
+    <li>Cost/latency/privacy/residency trade-off matrix; caching strategy at platform level</li>
+    <li>Governance: model approval process, use-case intake, risk tiers, AI policy documents</li>
+    <li>Platform operating model: central platform team vs embedded AI engineers; FinOps for tokens</li>
+    <li>Resilience: provider outage playbooks, regional failover, graceful degradation</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Implement a model router: cheap model first, escalate on low confidence</li>
+    <li>Draft an executive AI platform blueprint (2 pages): architecture, governance, roadmap</li>
+  </ul></details>
+  <b class="cyan deliv">Deliverable:</b> Executive AI platform blueprint + routing implementation.
+</div></div>
+
+<div class="week" id="wk12"><div class="num">12</div><div class="card">
+  <div class="whead"><h3>Portfolio + Interview</h3><label class="done"><input type="checkbox" data-week="wk12"> Done</label></div>
+  <p class="goal">Goal: convert 11 weeks of artifacts into offers.</p>
+  <details class="deep"><summary>Deep topics</summary><ul>
+    <li>Polish 3 flagship projects: README with architecture diagram, demo video, metrics</li>
+    <li>Resume: outcomes and numbers (“cut RAG hallucinations 40% via hybrid+rerank, measured by RAGAS”)</li>
+    <li>Story bank: 8 STAR stories covering architecture, failure, security, leadership</li>
+    <li>System-design rehearsal: whiteboard the platform from memory in 25 minutes</li>
+    <li>Target list: 15 companies, 3 referral paths each; weekly application quota</li>
+  </ul></details>
+  <details class="deep"><summary>Hands-on labs</summary><ul>
+    <li>Mock interview: answer the 15 checklist competencies aloud, recorded</li>
+    <li>Publish portfolio site; post one technical writeup on LinkedIn</li>
+  </ul></details>
+  <b class="pink deliv">Deliverable:</b> AI Architect portfolio + interview pack + targeted applications live.
+</div></div>
+
+</div>
+
+<div class="card cadence">
+<h3>⏱️ Weekly cadence (if you're employed full-time)</h3>
+<ul>
+  <li><b class="cyan">Weeknights (5 × 1.5h):</b> two build nights, two study nights (docs/reading), one lab/eval night</li>
+  <li><b class="purple">Weekend (3–4h block):</b> integrate the week's work, write the deliverable, update repo README</li>
+  <li><b class="green">Friday (30 min):</b> update the progress tracker above and one LinkedIn learning note</li>
+  <li>If a week slips: ship a <i>reduced</i> deliverable, never skip the deliverable. Artifacts compound.</li>
+</ul>
+</div>
+</section>
+
+<section id="projects">
+<h2>🏗️ Three Portfolio Projects</h2>
+<p class="sub">Each project proves a different architect competency: orchestration, agentic SDLC, and knowledge systems. Every README needs an architecture diagram, a metrics table and a “what I'd do differently” section.</p>
+<div class="cols3">
+<div class="project"><h3>01 — Enterprise Agent Platform</h3>
+<p>Claude + MCP + Salesforce + PostgreSQL + RAG + multi-agent orchestration + human approval. Proves: orchestration + capability-layer design.</p>
+<div class="stack"><i>Claude Sonnet/Opus</i><i>MCP</i><i>FastMCP/TS SDK</i><i>Postgres</i><i>Redis</i><i>Langfuse</i></div>
+<div class="arch">User → Router → Supervisor
+             ↙       ↓       ↘
+       CRM Agent  Knowledge  Data Agent
+             ↘       ↓       ↙
+              MCP Tool Layer (scoped, audited)
+                   ↓
+             Enterprise Systems</div>
+<ul><li><b>Eval criteria:</b> task success rate, tool-selection accuracy, p95 latency, $/task</li>
+<li><b>Must-show:</b> recovery from tool failure + one human-approval flow with audit log</li></ul>
+</div>
+<div class="project"><h3>02 — AI-Native SDLC</h3>
+<p>Claude Code pipeline: architect → developer → tester → security → reviewer, with evaluation gates and headless CI runs. Proves: agentic engineering leadership.</p>
+<div class="stack"><i>Claude Code</i><i>Subagents</i><i>Hooks</i><i>GitHub Actions</i><i>CLAUDE.md</i></div>
+<div class="arch">Requirement → Architect
+             ↓
+          Developer
+             ↓
+            Tests
+             ↓
+          Security
+             ↓
+           Review → PR</div>
+<ul><li><b>Eval criteria:</b> PR acceptance rate, test-pass rate, human-edit distance</li>
+<li><b>Must-show:</b> a security gate that blocks a PR — and the diff proving it</li></ul>
+</div>
+<div class="project"><h3>03 — Enterprise Knowledge Agent</h3>
+<p>Hybrid retrieval + reranking + knowledge graph + GraphRAG + citations + evaluation. Proves: knowledge architecture depth.</p>
+<div class="stack"><i>Hybrid BM25+dense</i><i>Reranker</i><i>GraphRAG</i><i>Citations API</i><i>RAGAS</i></div>
+<div class="arch">Documents → Chunking → Hybrid Search
+                       ↓
+                    Reranker
+                       ↓
+               Graph / Vector Layer
+                       ↓
+                    Claude
+                       ↓
+              Answer + Citations + Eval</div>
+<ul><li><b>Eval criteria:</b> recall@k, MRR, faithfulness, citation accuracy</li>
+<li><b>Must-show:</b> the before/after table: naive → hybrid → hybrid+rerank+graph</li></ul>
+</div>
+</div>
+</section>
+
+<section id="metrics">
+<h2>✅ Success Metrics (how you know it worked)</h2>
+<div class="check">
+<div>📦 3 portfolio repos public, each with diagram + metrics + demo</div>
+<div>📊 One eval dashboard you can screen-share in interviews</div>
+<div>🔐 One written threat model with implemented controls</div>
+<div>☁️ Same agent deployed on AWS + Azure with a comparison doc</div>
+<div>📈 Cost/latency benchmark across model tiers (numbers in writing)</div>
+<div>🧪 50-question golden QA set wired into CI</div>
+<div>✍️ 4+ technical writeups published (LinkedIn/blog)</div>
+<div>🎤 15 interview competencies answered aloud, recorded, reviewed</div>
+</div>
+</section>
+
+<section id="resources">
+<h2>📚 High-Value Learning Resources</h2>
+<div class="resource"><span>Microsoft — Develop AI agents on Azure</span><a href="https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>Microsoft — Architect production-grade multi-agent AI solutions</span><a href="https://learn.microsoft.com/en-us/training/paths/aaai-1-architect-production-grade-multi-agent-ai-solutions/" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>Microsoft — Build production-grade multi-agent capabilities</span><a href="https://learn.microsoft.com/en-us/training/paths/aaai-2-build-production-grade-multi-agent-capabilities-microsoft-foundry/" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>AWS — AI / Agentic AI training</span><a href="https://aws.amazon.com/training/learn-about/ai/" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>Anthropic — Building effective agents <em class="rtag">week 1</em></span><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>Anthropic — Documentation <em class="rtag">week 2–3</em></span><a href="https://docs.anthropic.com/" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>Model Context Protocol — Official documentation <em class="rtag">week 4</em></span><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>LangSmith — Evaluation &amp; observability <em class="rtag">week 8</em></span><a href="https://www.langchain.com/langsmith" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>Ragas — RAG evaluation <em class="rtag">week 5, 8</em></span><a href="https://docs.ragas.io/" target="_blank" rel="noopener">Open →</a></div>
+<div class="resource"><span>OWASP — Top 10 for LLM Applications <em class="rtag">week 9</em></span><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">Open →</a></div>
+</section>
+
+<section id="library">
+<h2>📖 AI Architect Book &amp; Resource Library</h2>
+<p class="sub">Every external link verified live (Aug 2026). Each entry says what it is, why it matters, and which roadmap week it pairs with. Start with ⭐ Recommended, then follow your current week.</p>
+
+<div class="tabs">
+  <button class="tab active" onclick="showTab('recommended', this)">⭐ Recommended</button>
+  <button class="tab" onclick="showTab('agents', this)">🤖 Agents &amp; MCP</button>
+  <button class="tab" onclick="showTab('rag', this)">🔎 RAG &amp; Knowledge</button>
+  <button class="tab" onclick="showTab('systems', this)">🏗️ AI Systems &amp; Cloud</button>
+  <button class="tab" onclick="showTab('interviews', this)">🎤 Interview</button>
+</div>
+
+<div id="recommended" class="tabcontent active">
+<p class="tabdesc">If you only read six things this quarter, read these — they cover the full architect surface: agentic patterns, engineering practice and security.</p>
+  <div class="resource"><div><span class="rtag free">Essential</span><b>Building Effective Agents — Anthropic</b><br><span>The most-cited essay on agentic design: workflows vs agents, composable patterns (prompt chaining, routing, parallelization, orchestrator-workers, evaluator-optimizer) and when <i>not</i> to build an agent. Quote the "agent-computer interface" tool-design lessons in interviews.</span><span class="rweek">↳ Pairs with Week 1 · Agentic Foundations</span></div><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Read →</a></div>
+  <div class="resource"><div><span class="rtag free">Free Book</span><b>The Architecture of AI Agents and LLM Systems — A. Drobiazkin</b><br><span>Free 258-page open engineering book + companion course: tokenization → RAG → agents → serving, with mechanisms and trade-off numbers instead of prompt tips. CC BY-SA licensed. Best single architecture reference for this plan.</span><span class="rweek">↳ Pairs with Weeks 1–2, 11</span></div><a href="https://github.com/Drobiazkin/ai-agent-architecture" target="_blank" rel="noopener">GitHub →</a></div>
+  <div class="resource"><div><span class="rtag book">Book</span><b>AI Engineering — Chip Huyen (study repo)</b><br><span>Supporting materials for the definitive 2025 O'Reilly book: chapter summaries, study notes, case studies, prompt examples and curated resources. Buy the book; use this repo as the reading companion.</span><span class="rweek">↳ Pairs with Weeks 2, 5, 8, 11</span></div><a href="https://github.com/iamchirag/AI-Book-Chip-Huyen" target="_blank" rel="noopener">Study Repo →</a></div>
+  <div class="resource"><div><span class="rtag free">Free Guide</span><b>AI Engineering Guide — dipakkr</b><br><span>Opinionated, interview-ready playbook: 9 chapters, 75+ lessons, 100+ diagrams, worked case studies (enterprise RAG, code assistant, support automation) and a full 45-minute system-design interview framework.</span><span class="rweek">↳ Pairs with Weeks 5, 8, 12</span></div><a href="https://github.com/dipakkr/ai-engineering-guide" target="_blank" rel="noopener">GitHub →</a></div>
+  <div class="resource"><div><span class="rtag free">Open Book</span><b>AI Agent Book — 李博杰 (Bojie Li)</b><br><span>Massive open-source agent book (43k★, 12 translations): agent memory, context engineering, tools &amp; MCP, coding agents, multi-agent systems and RL-trained agents — with per-chapter runnable labs plus compiled PDF/EPUB.</span><span class="rweek">↳ Pairs with Weeks 1, 4, 7</span></div><a href="https://github.com/bojieli/ai-agent-book" target="_blank" rel="noopener">GitHub →</a></div>
+  <div class="resource"><div><span class="rtag sec">Security</span><b>OWASP Gen AI Security Project</b><br><span>Hub for the Top 10 for LLM Applications (2025/2026 editions), Agentic AI Top 10, red-teaming taxonomy, cheat sheets and the State of Agentic AI Security report. Your source for every security conversation.</span><span class="rweek">↳ Pairs with Week 9 · AI Security</span></div><a href="https://genai.owasp.org/" target="_blank" rel="noopener">Open →</a></div>
+</div>
+
+<div id="agents" class="tabcontent">
+<p class="tabdesc">Agent loops, orchestration, MCP internals and agent-to-agent interop — the #1 and #2 market skills on your plan.</p>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Model Context Protocol — What is MCP?</b><br><span>Official intro: host/client/server architecture, tools vs resources vs prompts, transports and the "USB-C for AI" mental model. Follow with the Build-an-MCP-server guide to ship Week 4's deliverable.</span><span class="rweek">↳ Pairs with Week 4 · MCP Deep Dive</span></div><a href="https://modelcontextprotocol.io/docs/getting-started/intro" target="_blank" rel="noopener">Docs →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Anthropic — MCP Integration Docs</b><br><span>How Claude consumes MCP servers: connecting local and remote servers, OAuth flows, tool permissions and enterprise governance of tool ecosystems.</span><span class="rweek">↳ Pairs with Week 4</span></div><a href="https://docs.anthropic.com/en/docs/agents-and-tools/mcp" target="_blank" rel="noopener">Docs →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Anthropic Documentation</b><br><span>Claude API reference: tool use, structured outputs, extended thinking, prompt caching, citations and context management — the primitives every architecture diagram assumes.</span><span class="rweek">↳ Pairs with Week 2 · Claude Architecture</span></div><a href="https://docs.anthropic.com/" target="_blank" rel="noopener">Docs →</a></div>
+  <div class="resource"><div><span class="rtag course">Course</span><b>Hugging Face — AI Agents Course (free, certified)</b><br><span>Free certification course: agent theory, smolagents/LlamaIndex/LangGraph hands-on, an agentic-RAG unit and bonus units on agent observability &amp; evaluation. ~3–4 h/week — matches your cadence exactly.</span><span class="rweek">↳ Pairs with Weeks 1, 7, 8</span></div><a href="https://huggingface.co/learn/agents-course" target="_blank" rel="noopener">Enroll →</a></div>
+  <div class="resource"><div><span class="rtag paper">Paper</span><b>ReAct: Synergizing Reasoning and Acting in LLMs (arXiv)</b><br><span>The paper behind virtually every agent loop. Read to explain <i>why</i> interleaved reasoning traces + actions beat pure chain-of-thought — and to answer "how does your agent decide the next step?"</span><span class="rweek">↳ Pairs with Week 1</span></div><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">arXiv →</a></div>
+  <div class="resource"><div><span class="rtag free">Protocol</span><b>Agent Client Protocol (ACP)</b><br><span>Open protocol standardizing editor ↔ coding-agent communication (4.1k★, adopted by Zed et al.). Contrast with MCP (app ↔ tools) and A2A (agent ↔ agent) when asked "how do agents talk to each other?"</span><span class="rweek">↳ Pairs with Weeks 3, 7</span></div><a href="https://github.com/agentclientprotocol/agent-client-protocol" target="_blank" rel="noopener">GitHub →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Microsoft — Develop AI Agents on Azure</b><br><span>9-module path: Foundry Agent Service, custom tools, MCP tool integration, Foundry IQ knowledge agents, workflows, Microsoft Agent Framework, multi-agent orchestration and A2A discovery. The most current official agent path anywhere.</span><span class="rweek">↳ Pairs with Weeks 7, 10</span></div><a href="https://learn.microsoft.com/en-us/training/paths/develop-ai-agents-azure/" target="_blank" rel="noopener">Learn →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Microsoft — Build Production-Grade Multi-Agent Capabilities (Foundry)</b><br><span>Advanced path: layered prompt-injection defenses, enterprise MCP tool ecosystems with auth and versioning, advanced RAG with Azure AI Search, and multi-agent memory architectures on Cosmos DB.</span><span class="rweek">↳ Pairs with Weeks 7, 9, 10</span></div><a href="https://learn.microsoft.com/en-us/training/paths/aaai-2-build-production-grade-multi-agent-capabilities-microsoft-foundry/" target="_blank" rel="noopener">Learn →</a></div>
+</div>
+
+<div id="rag" class="tabcontent">
+<p class="tabdesc">From the original RAG paper to GraphRAG and contextual retrieval — plus the eval tooling to prove your retrieval actually works.</p>
+  <div class="resource"><div><span class="rtag free">Technique</span><b>Introducing Contextual Retrieval — Anthropic</b><br><span>The technique interviews ask about: prepend chunk-specific context to cut retrieval failures by 49% (67% with reranking). Includes the embeddings+BM25+reranker experiment data and cost/latency trade-off analysis.</span><span class="rweek">↳ Pairs with Week 5 · Advanced RAG</span></div><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Read →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Microsoft GraphRAG — Documentation</b><br><span>Knowledge-graph RAG with community summaries: Global / Local / DRIFT / Basic search modes, the indexing pipeline and prompt tuning. The reference implementation for your Week 6 prototype and decision framework.</span><span class="rweek">↳ Pairs with Week 6 · GraphRAG</span></div><a href="https://microsoft.github.io/graphrag/" target="_blank" rel="noopener">Docs →</a></div>
+  <div class="resource"><div><span class="rtag paper">Paper</span><b>From Local to Global: A Graph RAG Approach (arXiv)</b><br><span>The original GraphRAG paper — why baseline RAG fails at "connect the dots" and global sensemaking questions, and how LLM-built entity graphs + community summaries fix it. Cite it when defending vector-RAG vs GraphRAG choices.</span><span class="rweek">↳ Pairs with Week 6</span></div><a href="https://arxiv.org/abs/2404.16130" target="_blank" rel="noopener">arXiv →</a></div>
+  <div class="resource"><div><span class="rtag paper">Paper</span><b>RAG for Knowledge-Intensive NLP Tasks (Lewis et al., arXiv)</b><br><span>The 2020 paper that started it all — parametric vs non-parametric memory, dense retriever + seq2seq generator. Your one-line origin-story answer for "where did RAG come from?"</span><span class="rweek">↳ Pairs with Week 5</span></div><a href="https://arxiv.org/abs/2005.11401" target="_blank" rel="noopener">arXiv →</a></div>
+  <div class="resource"><div><span class="rtag free">Docs</span><b>Ragas — RAG &amp; Agent Evaluation Framework</b><br><span>Metrics you'll actually implement: faithfulness, context precision/recall, answer relevancy, tool-call accuracy — plus testset generation and experiment tracking. Core of your Week 8 eval dashboard.</span><span class="rweek">↳ Pairs with Weeks 5, 8</span></div><a href="https://docs.ragas.io/en/stable/" target="_blank" rel="noopener">Docs →</a></div>
+  <div class="resource"><div><span class="rtag free">Guide</span><b>Prompt Engineering Guide — DAIR.AI</b><br><span>Comprehensive reference: RAG, ReAct, chain-of-thought, self-consistency, adversarial prompting &amp; injection, plus a dedicated context-engineering-for-agents section. Good breadth filler between deep dives.</span><span class="rweek">↳ Pairs with Weeks 1, 5</span></div><a href="https://www.promptingguide.ai/" target="_blank" rel="noopener">Open →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Microsoft — Advanced RAG Pipelines (Foundry + AI Search)</b><br><span>Module in the Foundry production path: BM25+vector hybrid architecture, reranking for high-precision retrieval, dynamic knowledge-source routing and chunking/embedding optimization — the enterprise mirror of your Week 5 lab.</span><span class="rweek">↳ Pairs with Weeks 5, 10</span></div><a href="https://learn.microsoft.com/en-us/training/paths/aaai-2-build-production-grade-multi-agent-capabilities-microsoft-foundry/" target="_blank" rel="noopener">Learn →</a></div>
+</div>
+
+<div id="systems" class="tabcontent">
+<p class="tabdesc">Production platforms, cloud AI services, security and the interview-side reading for senior system-design rounds.</p>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Amazon Bedrock AgentCore — Documentation</b><br><span>Managed agent infrastructure, mapped to your architecture diagram: Runtime (hosting), Memory, Gateway (tool/MCP at scale), Identity, Browser, Code Interpreter and Observability. Use for the AWS side of your Week 10 comparison.</span><span class="rweek">↳ Pairs with Week 10 · AWS</span></div><a href="https://docs.aws.amazon.com/bedrock-agentcore/" target="_blank" rel="noopener">Docs →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Microsoft Foundry — Documentation</b><br><span>The Azure "AI app and agent factory": Foundry Agent Service, Foundry IQ, MCP server, observability, AI Red Teaming Agent and the control plane for governing agents at scale. The Azure half of Week 10.</span><span class="rweek">↳ Pairs with Week 10 · Azure</span></div><a href="https://learn.microsoft.com/en-us/azure/ai-foundry/" target="_blank" rel="noopener">Docs →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Microsoft — Architect Production-Grade Multi-Agent AI Solutions (AI-500)</b><br><span>Advanced 4-module path: stateful agentic loops, hub-and-spoke orchestration, task decomposition &amp; handoff protocols, and enterprise-scale A2A communication with Cosmos DB + Managed Redis shared state.</span><span class="rweek">↳ Pairs with Weeks 7, 10, 11</span></div><a href="https://learn.microsoft.com/en-us/training/paths/aaai-1-architect-production-grade-multi-agent-ai-solutions/" target="_blank" rel="noopener">Learn →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>AWS — Artificial Intelligence Training Hub</b><br><span>Role-based learning plans: Generative AI, Amazon Bedrock AgentCore Getting Started, Amazon Q and SageMaker foundations. Filter by "Agentic AI" for the Bedrock-agent track.</span><span class="rweek">↳ Pairs with Week 10</span></div><a href="https://aws.amazon.com/training/learn-about/ai/" target="_blank" rel="noopener">Training →</a></div>
+  <div class="resource"><div><span class="rtag sec">Security</span><b>OWASP — Top 10 for LLM Applications (2025)</b><br><span>The canonical threat list: prompt injection (LLM01), sensitive data disclosure, supply chain, excessive agency and unbounded consumption. Walk each risk against your own architecture in Week 9's threat model.</span><span class="rweek">↳ Pairs with Week 9 · AI Security</span></div><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">Open →</a></div>
+  <div class="resource"><div><span class="rtag sec">Security</span><b>OWASP — Agentic AI Threats &amp; Mitigations</b><br><span>The agentic-specific companion: memory &amp; context poisoning, tool misuse, identity spoofing, cascade attacks and human-in-the-loop controls. The fastest way to sound credible on "what's different about securing agents?"</span><span class="rweek">↳ Pairs with Week 9</span></div><a href="https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications/" target="_blank" rel="noopener">Open →</a></div>
+  <div class="resource"><div><span class="rtag book">Book</span><b>Machine Learning Systems Design — Chip Huyen (free book)</b><br><span>Older but still the cleanest treatment of ML system-design building blocks: requirements, metrics, data pipelines, serving and monitoring. Transfer the framework directly to AI platform design rounds.</span><span class="rweek">↳ Pairs with Weeks 11, 12</span></div><a href="https://github.com/chiphuyen/machine-learning-systems-design" target="_blank" rel="noopener">GitHub →</a></div>
+</div>
+
+<div id="interviews" class="tabcontent">
+<p class="tabdesc">System-design frameworks, worked AI case studies and question banks calibrated to senior/principal AI architect rounds.</p>
+  <div class="resource"><div><span class="rtag free">Guide</span><b>AI Engineering Guide — System Design Interview chapter</b><br><span>Free 45-minute interview framework, design-pattern catalog with decision tree, 6 architecture templates with cost models, 5 full worked AI case studies (enterprise RAG, code assistant, doc intelligence, search) and 30 practice problems with skeletons.</span><span class="rweek">↳ Pairs with Week 12 · Interview Prep</span></div><a href="https://github.com/dipakkr/ai-engineering-guide" target="_blank" rel="noopener">GitHub →</a></div>
+  <div class="resource"><div><span class="rtag book">Book</span><b>Machine Learning Interviews Book — Chip Huyen</b><br><span>Free online book from both sides of the table: role landscape, interviewer mindset, red flags, compensation/negotiation and 200+ graded knowledge questions. Plus the companion set of 30 open-ended ML systems-design questions.</span><span class="rweek">↳ Pairs with Week 12</span></div><a href="https://huyenchip.com/ml-interviews-book/" target="_blank" rel="noopener">Read →</a></div>
+  <div class="resource"><div><span class="rtag official">Official</span><b>Microsoft — Architect Production-Grade Multi-Agent AI (AI-500)</b><br><span>Excellent discussion material for senior interviews: justify hub-and-spoke vs hierarchical supervision, partial-failure recovery, handoff protocols and shared-state design — exactly the trade-offs system-design panels probe.</span><span class="rweek">↳ Pairs with Weeks 11, 12</span></div><a href="https://learn.microsoft.com/en-us/training/paths/aaai-1-architect-production-grade-multi-agent-ai-solutions/" target="_blank" rel="noopener">Learn →</a></div>
+  <div class="resource"><div><span class="rtag sec">Security</span><b>OWASP — Top 10 for LLM Applications</b><br><span>Bring the 2025 list into security rounds: map each risk (prompt injection, excessive agency, supply chain) to a concrete control in your portfolio architecture, and you'll out-prepare most candidates.</span><span class="rweek">↳ Pairs with Weeks 9, 12</span></div><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" target="_blank" rel="noopener">Open →</a></div>
+  <div class="resource"><div><span class="rtag free">Essay</span><b>Building Effective Agents — Anthropic</b><br><span>Re-read before interviews: the workflow-vs-agent distinction and the five composable patterns give you a shared vocabulary to structure any agentic design answer in the first two minutes.</span><span class="rweek">↳ Pairs with Weeks 1, 12</span></div><a href="https://www.anthropic.com/engineering/building-effective-agents" target="_blank" rel="noopener">Read →</a></div>
+</div>
+</section>
+
+<section id="interview">
+<h2>🎤 Interview Mastery Checklist</h2>
+<p class="sub">Tick each competency when you can answer it aloud, unprompted, with a concrete example from your projects. Score: <span id="ckScore">0/15</span></p>
+<div class="check">
+<label><input type="checkbox" data-ck><span>Design a multi-agent platform from scratch</span></label>
+<label><input type="checkbox" data-ck><span>Explain when to use MCP vs REST/API</span></label>
+<label><input type="checkbox" data-ck><span>Design secure MCP tools (poisoning, scopes, idempotency)</span></label>
+<label><input type="checkbox" data-ck><span>Choose vector RAG vs GraphRAG</span></label>
+<label><input type="checkbox" data-ck><span>Diagnose bad retrieval (recall vs faithfulness vs rerank)</span></label>
+<label><input type="checkbox" data-ck><span>Design agent termination/recovery</span></label>
+<label><input type="checkbox" data-ck><span>Reduce LLM cost and latency (routing, caching, model tiers)</span></label>
+<label><input type="checkbox" data-ck><span>Design model-routing strategy</span></label>
+<label><input type="checkbox" data-ck><span>Explain prompt injection defenses (3+ layers)</span></label>
+<label><input type="checkbox" data-ck><span>Design RAG authorization (ACLs, row-level security)</span></label>
+<label><input type="checkbox" data-ck><span>Define AI evaluation metrics (RAGAS triad + task success)</span></label>
+<label><input type="checkbox" data-ck><span>Design enterprise observability (traces, cost/latency spans)</span></label>
+<label><input type="checkbox" data-ck><span>Compare AWS vs Azure AI platforms</span></label>
+<label><input type="checkbox" data-ck><span>Explain Claude Code architecture (CLAUDE.md, subagents, hooks)</span></label>
+<label><input type="checkbox" data-ck><span>Whiteboard AI platform governance (intake, risk tiers, FinOps)</span></label>
+</div>
+</section>
+
+<section id="pitch">
+<h2>🚀 Your 2026 Positioning</h2>
+<div class="card">
+<h3 class="grad">The story to tell</h3>
+<p class="pitch">“I architect enterprise AI platforms that combine agentic systems, Claude, MCP, RAG/knowledge architectures, cloud AI services, enterprise integrations, security and measurable evaluation. My enterprise architecture background lets me take AI from prototype to governed production platform.”</p>
+<h3>30-second elevator version</h3>
+<p>“I build the platform, not just the demo: a governed capability layer (MCP), a knowledge layer (hybrid RAG + graph), and a model layer that can be routed and swapped — with evals in CI and security threat-modeled from day one. The last 12 weeks I shipped three production-style projects proving exactly that.”</p>
+</div>
+</section>
+
+<footer>
+Enterprise AI Architect Roadmap • Built as a practical 12-week execution plan • Focus: Agentic AI + Claude + MCP + RAG + Security + Cloud + Evals
+</footer>
+</div>
+
+<button id="totop" title="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+/* ---- Tabs ---- */
+function showTab(id, button){
+  document.querySelectorAll('.tabcontent').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  button.classList.add('active');
+}
+
+/* ---- Week progress (localStorage) ---- */
+const WK_KEY='eaa-weeks-done';
+function getDone(){ try{return JSON.parse(localStorage.getItem(WK_KEY))||[]}catch(e){return[]} }
+function setDone(a){ localStorage.setItem(WK_KEY, JSON.stringify(a)); }
+function updateProgress(){
+  const done=getDone(), total=document.querySelectorAll('input[data-week]').length;
+  const pct= total? Math.round(done.length/total*100):0;
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('progressPct').textContent=pct+'%';
+  document.getElementById('progressCount').textContent=done.length+'/'+total+' weeks';
+}
+function resetProgress(){
+  setDone([]);
+  document.querySelectorAll('input[data-week]').forEach(c=>{c.checked=false; c.closest('.week').classList.remove('isdone');});
+  updateProgress();
+}
+function restoreWeeks(){
+  const done=getDone();
+  document.querySelectorAll('input[data-week]').forEach(c=>{
+    if(done.includes(c.dataset.week)){ c.checked=true; c.closest('.week').classList.add('isdone'); }
+    c.addEventListener('change',()=>{
+      let d=getDone();
+      if(c.checked){ if(!d.includes(c.dataset.week)) d.push(c.dataset.week); c.closest('.week').classList.add('isdone'); }
+      else{ d=d.filter(x=>x!==c.dataset.week); c.closest('.week').classList.remove('isdone'); }
+      setDone(d); updateProgress();
+    });
+  });
+  updateProgress();
+}
+
+/* ---- Interview checklist (localStorage) ---- */
+const CK_KEY='eaa-checklist-done';
+function restoreChecklist(){
+  const done=JSON.parse(localStorage.getItem(CK_KEY))||[];
+  const items=document.querySelectorAll('input[data-ck]');
+  items.forEach((c,i)=>{
+    if(done.includes(i)){ c.checked=true; c.closest('label').classList.add('cked'); }
+    c.addEventListener('change',()=>{
+      let d=new Set(JSON.parse(localStorage.getItem(CK_KEY))||[]);
+      if(c.checked) d.add(i); else d.delete(i);
+      localStorage.setItem(CK_KEY, JSON.stringify([...d]));
+      c.closest('label').classList.toggle('cked', c.checked);
+      updateCkScore();
+    });
+  });
+  updateCkScore();
+}
+function updateCkScore(){
+  const items=document.querySelectorAll('input[data-ck]');
+  const n=[...items].filter(c=>c.checked).length;
+  document.getElementById('ckScore').textContent=n+'/'+items.length;
+}
+
+/* ---- Back to top ---- */
+const totop=document.getElementById('totop');
+window.addEventListener('scroll',()=>{ totop.classList.toggle('show', window.scrollY>600); },{passive:true});
+
+restoreWeeks();
+restoreChecklist();
+</script>
+
+</body>
+</html>
